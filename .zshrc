@@ -1,7 +1,9 @@
-# Work ================================================
-export VAGRANT_WSL_ENABLE_WINDOWS_ACCESS="1"
-export PATH=$PATH:/usr/local/go/bin:$HOME/go/bin
-export WIN_HOME=/mnt/c/Users/ahll
+# Work (WSL only) =====================================
+if [[ "$(uname -r)" == *[Mm]icrosoft* ]]; then
+  export VAGRANT_WSL_ENABLE_WINDOWS_ACCESS="1"
+  export PATH=$PATH:/usr/local/go/bin:$HOME/go/bin
+  export WIN_HOME=/mnt/c/Users/ahll
+fi
 # =====================================================
 
 export ZSH="$HOME/.oh-my-zsh"
@@ -25,9 +27,6 @@ plugins=(
   docker-compose
   dotenv
 )
-
-# Docker CLI completions (must precede oh-my-zsh, which runs compinit)
-[[ -d "$HOME/.docker/completions" ]] && fpath=("$HOME/.docker/completions" $fpath)
 
 source $ZSH/oh-my-zsh.sh
 source $HOME/Scripts/autoexec.sh
