@@ -1,6 +1,6 @@
 # Work ================================================
 export VAGRANT_WSL_ENABLE_WINDOWS_ACCESS="1"
-export PATH=$PATH:/usr/local/go/bin:/home/anders/go/bin
+export PATH=$PATH:/usr/local/go/bin:$HOME/go/bin
 export WIN_HOME=/mnt/c/Users/ahll
 # =====================================================
 
@@ -26,6 +26,9 @@ plugins=(
   dotenv
 )
 
+# Docker CLI completions (must precede oh-my-zsh, which runs compinit)
+[[ -d "$HOME/.docker/completions" ]] && fpath=("$HOME/.docker/completions" $fpath)
+
 source $ZSH/oh-my-zsh.sh
 source $HOME/Scripts/autoexec.sh
 eval "$(zellij setup --generate-auto-start zsh)"
@@ -34,8 +37,3 @@ eval "$(fzf --zsh)"
 alias opencode="ollama launch opencode"
 alias dotfile_config='git --git-dir=$HOME/.dotfile_cfg --work-tree=$HOME'
 export PATH="$HOME/.local/bin:$PATH"
-# The following lines have been added by Docker Desktop to enable Docker CLI completions.
-fpath=(/Users/anders/.docker/completions $fpath)
-autoload -Uz compinit
-compinit
-# End of Docker CLI completions
